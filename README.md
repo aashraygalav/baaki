@@ -35,7 +35,7 @@ For the Android pilot, open Settings → Test reminder in 10 seconds. Allow noti
 
 ## Run on Android
 
-On Windows, clone into a short path such as `D:\baaki` so the native C++ build stays within Windows path limits. Keep Reanimated and Worklets at the versions pinned for this Expo SDK.
+The Expo config plugin shortens long C++ object paths on Windows. Keep Reanimated and Worklets at the versions pinned for this Expo SDK.
 
 Install dependencies with `npm.cmd ci`. With the Android SDK, a JDK and an emulator or phone connected, run `npm.cmd run android`. Restart Metro with `npm.cmd start` for later development sessions. SQLCipher requires a native build. [Expo SQLite documentation](https://docs.expo.dev/versions/latest/sdk/sqlite/#sqlcipher)
 
