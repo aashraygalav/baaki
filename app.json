@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "baaki.",
+    "slug": "baaki",
+    "scheme": "baaki",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0D1012",
+    "plugins": [
+      "expo-router",
+      "expo-notifications",
+      ["expo-sqlite", { "useSQLCipher": true }],
+      ["expo-secure-store", { "configureAndroidBackup": false }],
+      ["expo-local-authentication", { "faceIDPermission": "Allow baaki. to unlock your ledger with Face ID." }],
+      "./plugins/withLedgerBackupRules.cjs",
+      "./plugins/withAndroidProjectName.cjs"
+    ],
+    "android": {
+      "package": "app.baaki.tracker",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/foreground.png",
+        "backgroundColor": "#0D1012"
+      },
+      "allowBackup": false
+    },
+    "ios": {
+      "bundleIdentifier": "app.baaki.tracker"
+    },
+    "web": {
+      "favicon": "./assets/icon.png",
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+*.log
+.freebuff/
+.gravitas/
+.env*
+*.jwe
+*.db*
+*.sqlite*
+*.jks
+*.keystore
+*.apk
+*.aab
+*.pem
+credentials.json
+local.properties
+# Local planning notes
+/PLAN.md
