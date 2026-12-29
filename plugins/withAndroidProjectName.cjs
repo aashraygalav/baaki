@@ -12,13 +12,18 @@ module.exports = config => {
   // The bundled Windows Ninja cannot create deep React Native codegen paths.
   // Have CMake hash long object names before they reach the Windows limit.
   config = withProjectBuildGradle(config, mod => {
-    if (!mod.modResults.contents.includes('-DCMAKE_OBJECT_PATH_MAX=240')) {
+    if (!mod.modResults.contents.includes('-DCMAKE_OBJECT_PATH_MAX=')) {
       const cmake = `
 if (System.getProperty("os.name").startsWith("Windows")) {
     subprojects { module ->
         ["com.android.application", "com.android.library"].each { pluginId ->
             module.pluginManager.withPlugin(pluginId) {
-                module.android.defaultConfig.externalNativeBuild.cmake.arguments.add("-DCMAKE_OBJECT_PATH_MAX=240")
+                def app = pluginId == "com.android.application"
+                if (app) {
+                    // Leave room for the generated gesture handler target and its hash.
+                    module.android.externalNativeBuild.cmake.buildStagingDirectory = rootProject.file("../.expo/c")
+                }
+                module.android.defaultConfig.externalNativeBuild.cmake.arguments.add(app ? "-DCMAKE_OBJECT_PATH_MAX=255" : "-DCMAKE_OBJECT_PATH_MAX=240")
             }
         }
     }
