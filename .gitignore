@@ -4,9 +4,13 @@ dist/
 android/
 ios/
 *.log
-.freebuff/
-.gravitas/
 .env*
+.npmrc
+.DS_Store
+*.local
+*.local.md
+*.csv
+*.backup
 *.jwe
 *.db*
 *.sqlite*
@@ -15,7 +19,14 @@ ios/
 *.apk
 *.aab
 *.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.apk.idsig
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+service-account*.json
 credentials.json
 local.properties
-# Local planning notes
-/PLAN.md

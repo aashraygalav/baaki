@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 256" width="1200" height="256" role="img" aria-labelledby="title description">
+  <title id="title">baaki. · Offline budgeting for students</title>
+  <desc id="description">On 20 April the sample ledger shows ₹3,960 spent, ₹40 below the planned ₹4,000.</desc>
+  <rect width="1200" height="256" rx="22" fill="#0d1012"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="58" y="144" fill="#f3f6f4" font-weight="bold" font-size="116" letter-spacing="-7">baaki<tspan fill="#64e4cc">.</tspan></text>
+    <text x="64" y="198" fill="#bac3c5" font-size="30">Offline budgeting for students</text>
+    <path stroke="#2b3236" stroke-width="2" stroke-dasharray="3 9" d="M560 34h570M560 90h570M560 146h570M560 202h570"/>
+    <path stroke="#bac3c5" stroke-width="2.5" stroke-dasharray="8 8" d="M560 202 1130 34"/>
+    <path stroke="#3b454a" stroke-width="2" d="M940 92v110"/>
+    <polyline fill="none" stroke="#64e4cc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"
+      points="560,202 579,199.2 598,192.5 617,191.4 636,187.2 655,184.8 674,171.2 693,170.1 712,166.7 731,165 750,156.4 769,154.4 788,141 807,139.6 826,137 845,129.2 864,116.3 883,113.2 902,112.4 921,103.4 940,91.1"/>
+    <circle cx="940" cy="91.1" r="10" fill="#64e4cc" stroke="#0d1012" stroke-width="4"/>
+    <g font-size="20" fill="#98a5a8">
+      <text x="560" y="232">1 Apr</text>
+      <text x="940" y="232" text-anchor="middle" fill="#64e4cc">20 Apr</text>
+      <text x="1130" y="232" text-anchor="end">30 Apr</text>
+    </g>
+  </g>
+</svg>

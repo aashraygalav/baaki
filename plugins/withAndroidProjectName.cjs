@@ -1,4 +1,4 @@
-const { AndroidConfig, withAndroidStyles, withProjectBuildGradle, withSettingsGradle } = require('expo/config-plugins');
+const { AndroidConfig, withAndroidStyles, withAppBuildGradle, withProjectBuildGradle, withSettingsGradle } = require('expo/config-plugins');
 
 // Gradle 9 rejects a trailing period. The launcher still uses "baaki.".
 module.exports = config => {
@@ -7,6 +7,19 @@ module.exports = config => {
       /^rootProject\.name\s*=\s*['"][^'"]+['"]/m,
       "rootProject.name = 'baaki'",
     );
+    return mod;
+  });
+  // Native assertions can include absolute paths even in stripped release libraries.
+  config = withAppBuildGradle(config, mod => {
+    if (!mod.modResults.contents.includes('-ffile-prefix-map=')) {
+      mod.modResults.contents += `
+def nativeFlags = android.defaultConfig.externalNativeBuild.cmake.cppFlags
+def sourceRoot = rootProject.projectDir.parentFile.absolutePath.replace(File.separator, "/")
+def gradleCache = gradle.gradleUserHomeDir.absolutePath.replace(File.separator, "/")
+nativeFlags.add("-ffile-prefix-map=$sourceRoot=baaki")
+nativeFlags.add("-ffile-prefix-map=$gradleCache=gradle")
+`;
+    }
     return mod;
   });
   // The bundled Windows Ninja cannot create deep React Native codegen paths.
